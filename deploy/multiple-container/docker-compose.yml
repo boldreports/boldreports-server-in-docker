@@ -1,3 +1,8 @@
+x-environment: &environment
+  APP_BASE_URL: ""
+  DEPLOY_MODE: "docker_multi_container"
+  INSTALL_OPTIONAL_LIBS: "mysql,oracle,postgresql,snowflake,googlebigquery,mongodb"
+
 version: '3.5'
 
 services:
@@ -6,11 +11,7 @@ services:
     image: syncfusion/bold-identity:16.1.12
     restart: on-failure
     environment:
-      # Required
-      - APP_BASE_URL=<app_base_url>                      # Set the Application base URL or the machine IP of external DNS to access the site. For example: https://example.com or http://172.174.25.9 or http://host.docker.internal
-      # Optional: Uncomment the line below, if you want to use the client libraries.
-      #  - INSTALL_OPTIONAL_LIBS=mysql,oracle,postgresql,snowflake,googlebigquery,mongodb
-      - DEPLOY_MODE=docker_multi_container
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -25,6 +26,8 @@ services:
     container_name: id_api_container
     image: syncfusion/bold-idp-api:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -42,6 +45,8 @@ services:
     container_name: id_ums_container
     image: syncfusion/bold-ums:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -59,6 +64,8 @@ services:
     container_name: reports_web_container
     image: syncfusion/boldreports-server:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -78,6 +85,8 @@ services:
     container_name: reports_api_container
     image: syncfusion/boldreports-server-api:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -97,6 +106,8 @@ services:
     container_name: reports_jobs_container
     image: syncfusion/boldreports-server-jobs:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -118,6 +129,8 @@ services:
     container_name: reports_reportservice_container
     image: syncfusion/boldreports-designer:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -139,6 +152,8 @@ services:
     container_name: reports_viewer_container
     image: syncfusion/boldreports-viewer:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -156,8 +171,10 @@ services:
 
   reports-export:
     container_name: reports_export_container
-    image: syncfusion/boldreports-export:15.1.10
+    image: syncfusion/boldreports-export:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -177,6 +194,8 @@ services:
     container_name: reports_etl_container
     image: syncfusion/bold-etl:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -196,6 +215,8 @@ services:
     container_name: reports_ai_container
     image: syncfusion/boldreports-ai:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
@@ -215,6 +236,8 @@ services:
     container_name: reports_mcp_container
     image: syncfusion/boldreports-mcp-server:16.1.12
     restart: on-failure
+    environment:
+       <<: *environment
     volumes:
       - boldservices_data:/application/app_data
     networks:
