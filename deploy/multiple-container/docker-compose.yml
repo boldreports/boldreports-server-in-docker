@@ -8,7 +8,7 @@ version: '3.5'
 services:
   id-web:
     container_name: id_web_container
-    image: syncfusion/bold-identity:16.1.12
+    image: syncfusion/bold-identity:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -24,7 +24,7 @@ services:
 
   id-api:
     container_name: id_api_container
-    image: syncfusion/bold-idp-api:16.1.12
+    image: syncfusion/bold-idp-api:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -43,7 +43,7 @@ services:
 
   id-ums:
     container_name: id_ums_container
-    image: syncfusion/bold-ums:16.1.12
+    image: syncfusion/bold-ums:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -62,7 +62,7 @@ services:
 
   reports-web:
     container_name: reports_web_container
-    image: syncfusion/boldreports-server:16.1.12
+    image: syncfusion/boldreports-server:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -83,7 +83,7 @@ services:
 
   reports-api:
     container_name: reports_api_container
-    image: syncfusion/boldreports-server-api:16.1.12
+    image: syncfusion/boldreports-server-api:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -104,7 +104,7 @@ services:
 
   reports-jobs:
     container_name: reports_jobs_container
-    image: syncfusion/boldreports-server-jobs:16.1.12
+    image: syncfusion/boldreports-server-jobs:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -127,7 +127,7 @@ services:
 
   reports-reportservice:
     container_name: reports_reportservice_container
-    image: syncfusion/boldreports-designer:16.1.12
+    image: syncfusion/boldreports-designer:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -150,7 +150,7 @@ services:
 
   reports-viewer:
     container_name: reports_viewer_container
-    image: syncfusion/boldreports-viewer:16.1.12
+    image: syncfusion/boldreports-viewer:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -171,7 +171,7 @@ services:
 
   reports-export:
     container_name: reports_export_container
-    image: syncfusion/boldreports-export:16.1.12
+    image: syncfusion/boldreports-export:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -192,7 +192,7 @@ services:
 
   reports-etl:
     container_name: reports_etl_container
-    image: syncfusion/bold-etl:16.1.12
+    image: syncfusion/bold-etl:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -213,7 +213,7 @@ services:
 
   reports-ai:
     container_name: reports_ai_container
-    image: syncfusion/boldreports-ai:16.1.12
+    image: syncfusion/boldreports-ai:16.1.14
     restart: on-failure
     environment:
        <<: *environment
@@ -234,7 +234,7 @@ services:
 
   reports-mcp:
     container_name: reports_mcp_container
-    image: syncfusion/boldreports-mcp-server:16.1.12
+    image: syncfusion/boldreports-mcp-server:16.1.14
     restart: on-failure
     environment:
        <<: *environment
